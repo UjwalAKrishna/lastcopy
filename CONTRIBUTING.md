@@ -61,7 +61,7 @@ docs(readme): document the --json flag
 - Open pull requests against `develop`, not `main`.
 - Keep pull requests focused. Split unrelated changes into separate pull requests.
 - Describe what changed and how you tested it. The pull request template lists the expected sections.
-- Make sure CI passes on Linux, macOS and Windows before requesting review.
+- Make sure CI passes on Linux and Windows before requesting review.
 
 ## Scope
 
