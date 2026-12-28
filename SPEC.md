@@ -69,7 +69,9 @@ Each finding is **lost** (gone after the deletion) or **kept** (stays in this re
 
 ## 6. JSON
 `{ version: 1, safe, targets: [{ type, path, branch, head, locked, lost, kept, allowed }] }`, plus `removed` for `rm`.
-Findings have a `kind`: `uncommitted`, `untracked`, `ignored`, `commits`, `stash` or `linked-worktree`.
+Findings have a `kind`: `uncommitted`, `untracked`, `ignored`, `commits`, `stash`, `linked-worktree` or
+`submodule` (the repository of a submodule that is not checked out, which is not examined further). A finding inside a
+submodule names it in `submodule`.
 Commit findings carry the full `count` and at most the 50 newest commits.
 
 ## 7. Left out
@@ -79,4 +81,4 @@ which ignored files can be rebuilt, hooks into other tools, a config file.
 ## 8. Tests
 Real repositories in a temporary directory, never the working copy. Every row of the table above, every refusal of `rm`,
 the forced removal, failure to print the list, paths with spaces and non-ASCII names, a failing git command.
-CI runs on Linux, macOS and Windows.
+CI runs on Linux and Windows.
