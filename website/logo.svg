@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 80" width="310" height="80" role="img" aria-labelledby="t">
+  <title id="t">lastcopy</title>
+  <g fill="none" stroke-width="5" stroke-linejoin="round">
+    <path stroke="#7a8794" stroke-dasharray="7 6" d="M30 14h30a5 5 0 0 1 5 5v34"/>
+    <rect stroke="#b13bc4" x="12" y="26" width="40" height="42" rx="6"/>
+    <path stroke="#b13bc4" stroke-linecap="round" d="M23 41h18M23 53h11"/>
+  </g>
+  <text x="84" y="54" textLength="218" lengthAdjust="spacingAndGlyphs" font-family="ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="42" font-weight="700" fill="#7a8794">last<tspan fill="#b13bc4">copy</tspan></text>
+</svg>

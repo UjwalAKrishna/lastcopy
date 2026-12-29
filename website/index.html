@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lastcopy: check a git worktree before you delete it</title>
+<meta name="description" content="CLI that lists what exists nowhere else before you delete a git worktree or branch: ignored files, untracked files, uncommitted changes, unpushed commits, stashes.">
+<link rel="canonical" href="https://lastcopy.pages.dev/">
+<meta name="theme-color" content="#08060c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf7fb" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lastcopy: check a git worktree before you delete it">
+<meta property="og:description" content="CLI that lists what exists nowhere else before you delete a git worktree or branch: ignored files, untracked files, uncommitted changes, unpushed commits, stashes.">
+<meta property="og:url" content="https://lastcopy.pages.dev/">
+<meta property="og:image" content="https://lastcopy.pages.dev/og-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="lastcopy report listing ignored files that would be lost with a worktree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lastcopy: check a git worktree before you delete it">
+<meta name="twitter:description" content="CLI that lists what exists nowhere else before you delete a git worktree or branch: ignored files, untracked files, uncommitted changes, unpushed commits, stashes.">
+<meta name="twitter:image" content="https://lastcopy.pages.dev/og-preview.png">
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="terminal-player.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
+<script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="backdrop" aria-hidden="true"><i class="grid"></i><i class="glow one"></i><i class="glow two"></i><i class="glow three"></i></div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="logo.svg?v=1" alt="lastcopy" width="140" height="36"></a>
+    <nav aria-label="Primary">
+      <a href="#problem">Problem</a>
+      <a href="#features">Checks</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-gh" href="https://github.com/UjwalAKrishna/lastcopy">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>For git worktrees and branches</p>
+    <h1 id="hero-title">Know what is the <span class="grad">last copy</span> before you delete it.</h1>
+    <p class="lede">lastcopy lists what a git worktree or branch holds that exists nowhere else, and exits with 1 when deleting it would lose something.</p>
+    <div class="ring pill">
+      <div class="command">
+        <span class="dollar" aria-hidden="true">$</span>
+        <pre tabindex="0"><code id="hero-command">npx lastcopy ../my-worktree</code></pre>
+        <button type="button" class="copy" data-copy="hero-command" aria-label="Copy the command">Copy</button>
+      </div>
+    </div>
+    <p class="actions">
+      <a class="button primary magnetic" href="https://github.com/UjwalAKrishna/lastcopy">View on GitHub</a>
+      <a class="button magnetic" href="#demo">Watch the demo</a>
+    </p>
+    <p class="note">Node.js 22 and git 2.36 or later. No runtime dependencies. MIT licence.</p>
+
+    <div id="replay" class="stage">
+      <h2 class="visually-hidden">Replay of the real output</h2>
+      <div class="tilt">
+        <div id="terminal">
+          <p class="fallback">The interactive replay needs JavaScript. The same output is shown further down.</p>
+        </div>
+      </div>
+      <p class="stage-note">Captured by running the CLI on a sample repository. Pick a scene.</p>
+    </div>
+  </section>
+
+  <section id="problem" class="wrap section" aria-labelledby="problem-title">
+    <div class="head" data-reveal>
+      <p class="kicker">The problem</p>
+      <h2 id="problem-title">Clean to git is not the same as safe to delete</h2>
+      <p><code>git worktree remove</code> stops for modified and untracked files. It deletes ignored files without a word, and with <code>--force</code> it deletes everything. <code>git status</code> calls the worktree below clean.</p>
+    </div>
+    <div class="shelf glass" id="shelf" data-reveal>
+      <div class="shelf-bar">
+        <p><span class="dollar" aria-hidden="true">$</span> git worktree remove ../parser</p>
+        <button type="button" class="button" id="shelf-replay" hidden>Run the sweep again</button>
+      </div>
+      <ul class="tiles" aria-label="Files of a sample worktree, and where another copy is">
+        <li class="tile copied"><span class="sheet" aria-hidden="true"></span><code>index.js</code><small>tracked</small><b>on origin/main</b></li>
+        <li class="tile last"><span class="sheet" aria-hidden="true"></span><code>runs/<wbr>epoch-1.ckpt</code><small>8.0 MB, ignored</small><b>no other copy</b></li>
+        <li class="tile last"><span class="sheet" aria-hidden="true"></span><code>runs/<wbr>epoch-2.ckpt</code><small>8.0 MB, ignored</small><b>no other copy</b></li>
+        <li class="tile copied"><span class="sheet" aria-hidden="true"></span><code>parser.js</code><small>tracked</small><b>on branch parser</b></li>
+        <li class="tile last"><span class="sheet" aria-hidden="true"></span><code>runs/<wbr>epoch-3.ckpt</code><small>8.0 MB, ignored</small><b>no other copy</b></li>
+        <li class="tile copied"><span class="sheet" aria-hidden="true"></span><code>.gitignore</code><small>tracked</small><b>on origin/main</b></li>
+        <li class="tile last"><span class="sheet" aria-hidden="true"></span><code>runs/<wbr>epoch-4.ckpt</code><small>8.0 MB, ignored</small><b>no other copy</b></li>
+        <li class="tile last"><span class="sheet" aria-hidden="true"></span><code>runs/<wbr>epoch-5.ckpt</code><small>8.0 MB, ignored</small><b>no other copy</b></li>
+      </ul>
+      <div class="sweep" aria-hidden="true"></div>
+      <p class="verdict">Tracked files come back from git. The checkpoints were ignored on purpose, and <strong>this was the only place they existed</strong>.</p>
+    </div>
+  </section>
+
+  <section id="features" class="wrap section" aria-labelledby="features-title">
+    <div class="head" data-reveal>
+      <p class="kicker">What it checks</p>
+      <h2 id="features-title">Every place where work hides</h2>
+    </div>
+    <div class="bento">
+      <article class="card span4" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+        <h3>Lost, or only left behind</h3>
+        <p>Removing a worktree keeps its branch, so the two are reported apart. Only what would be lost makes the exit code 1, unless you pass <code>--strict</code>.</p>
+        <table class="findings">
+          <thead><tr><th scope="col">You delete</th><th scope="col">Would be lost</th><th scope="col">Stays, but is on no remote</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A worktree</th><td>Uncommitted changes, untracked files, ignored files with count and size, commits of a detached HEAD, local work in submodules</td><td>Unpushed commits and stashes of its branch</td></tr>
+            <tr><th scope="row">A branch</th><td>Commits that no other branch, tag, remote or detached worktree holds</td><td>Commits that only other local refs hold</td></tr>
+            <tr><th scope="row">A clone</th><td>The files as above, every branch and tag with commits on no remote, all stashes</td><td>Nothing</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 22 12a14 14 0 0 1-2.4 3M6.5 7.5A14 14 0 0 0 2 12s3.5 6 10 6a10 10 0 0 0 4-.8"/></svg>
+        <h3>Hidden changes too</h3>
+        <p>Edits to files marked <code>assume-unchanged</code> or <code>skip-worktree</code> do not show in <code>git status</code>. They are compared and listed here.</p>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Commits you walked away from</h3>
+        <p>Commit on a detached HEAD, switch away, and only that worktree's reflog remembers it. The reflog goes with the worktree, so it is read first.</p>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/></svg>
+        <h3>Made for scripts</h3>
+        <dl class="codes">
+          <div><dt>0</dt><dd>Nothing would be lost</dd></div>
+          <div><dt>1</dt><dd>Something would be lost</dd></div>
+          <div><dt>2</dt><dd>Error, never read as safe</dd></div>
+        </dl>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+        <h3>You say what is disposable</h3>
+        <p>Nothing is assumed. <code>--allow node_modules</code> accepts an ignored folder, and <code>git config --add lastcopy.allow</code> remembers it. Allowed items are still listed.</p>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+        <h3>What it is not</h3>
+        <ul class="not">
+          <li><strong>Not a backup.</strong> It does not copy or restore files.</li>
+          <li><strong>Not online.</strong> It trusts your last fetch and contacts no remote.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-title">
+    <div class="head" data-reveal>
+      <p class="kicker">lastcopy rm</p>
+      <h2 id="how-title">A removal that refuses first</h2>
+    </div>
+    <ol class="steps" data-reveal>
+      <li><span class="num" aria-hidden="true">1</span><h3>Check</h3><p>It runs the same check. Locked worktrees, the main worktree and the one you are in are never removed, even with <code>--force</code>.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Refuse</h3><p>If anything would be lost, it stops with exit code 1 and deletes nothing.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Name it, then remove</h3><p><code>--force</code> prints every item before git removes the worktree. If the list cannot be printed, nothing is deleted.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="output-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Examples</p>
+      <h2 id="output-title">Real commands, real output</h2>
+      <p>From the sample repository that <code>scripts/demo/capture.mjs</code> creates.</p>
+    </div>
+    <div class="outputs">
+      <figure class="console block wide" data-reveal>
+        <figcaption><code>lastcopy ../parser</code></figcaption>
+        <pre tabindex="0"><code><b>worktree /home/dev/code/parser (branch parser)</b>
+
+  <span class="r">would be lost</span>
+    ignored          node_modules/  <span class="d">40 files, 160.0 kB</span>
+    ignored          runs/          <span class="d">6 files, 48.0 MB</span>
+
+  <span class="y">stays in this repository, but is on no remote</span>
+    commits          branch parser  <span class="d">1 commit on no remote</span>
+                     <span class="d">a558e8150c add parser</span>
+
+<span class="r">2 items would be lost.</span>
+Ignored files that can be rebuilt can be allowed by name, for example --allow node_modules.</code></pre>
+      </figure>
+      <figure class="console block" data-reveal>
+        <figcaption><code>lastcopy --branch spike</code></figcaption>
+        <pre tabindex="0"><code><b>branch spike</b>
+
+  <span class="r">would be lost</span>
+    commits          branch spike  <span class="d">2 commits held by nothing else</span>
+                     <span class="d">0d9b809c08 measure memory use</span>
+                     <span class="d">0d272a7948 try a streaming parser</span>
+
+<span class="r">1 item would be lost.</span></code></pre>
+      </figure>
+      <div class="card flags" data-reveal>
+        <h3>Flags</h3>
+        <dl>
+          <div><dt><code>--branch &lt;name&gt;</code></dt><dd>Check deleting a local branch</dd></div>
+          <div><dt><code>--allow &lt;pattern&gt;</code></dt><dd>Ignored files that may be lost</dd></div>
+          <div><dt><code>--strict</code></dt><dd>Count what stays but is on no remote</dd></div>
+          <div><dt><code>--full</code></dt><dd>List every item</dd></div>
+          <div><dt><code>--json</code></dt><dd>Print the JSON report only</dd></div>
+          <div><dt><code>--force</code></dt><dd><code>rm</code> only: list the loss, then remove</dd></div>
+          <div><dt><code>--no-color</code></dt><dd>Disable colour</dd></div>
+          <div><dt><code>-h</code>, <code>-v</code></dt><dd>Help and version</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="wrap section" aria-labelledby="install-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Put it in front of the delete</h2>
+    </div>
+    <div class="tabs glass" data-tabs data-reveal>
+      <div class="panel" id="panel-npx">
+        <h3>npx</h3>
+        <p>Nothing to install first. The check changes nothing.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-npx">npx lastcopy ../my-worktree</code></pre>
+          <button type="button" class="copy" data-copy="snippet-npx" aria-label="Copy the npx command">Copy</button>
+        </div>
+      </div>
+      <div class="panel" id="panel-global">
+        <h3>Global</h3>
+        <p>Then use <code>lastcopy rm</code> where you typed <code>git worktree remove</code>.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-global">npm install --global lastcopy
+lastcopy rm ../my-worktree</code></pre>
+          <button type="button" class="copy" data-copy="snippet-global" aria-label="Copy the install commands">Copy</button>
+        </div>
+      </div>
+      <div class="panel" id="panel-script">
+        <h3>In a script</h3>
+        <p>The removal runs only when the check exits with 0.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-script">lastcopy "$worktree" --allow node_modules &amp;&amp;
+  git worktree remove "$worktree"</code></pre>
+          <button type="button" class="copy" data-copy="snippet-script" aria-label="Copy the script line">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="wrap section" aria-labelledby="demo-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Demo</p>
+      <h2 id="demo-title">Watch it run</h2>
+    </div>
+    <div class="video ring" data-reveal>
+      <video controls muted playsinline preload="metadata" poster="poster.jpg?v=1" width="1920" height="1080">
+        <source src="demo.mp4?v=1" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="demo.mp4?v=1">Download the demo (MP4)</a>.</p>
+      </video>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section narrow" aria-labelledby="faq-title">
+    <div class="head" data-reveal>
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">Common questions</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details><summary>Does <code>git worktree remove</code> not check already?</summary><p>It stops for modified and untracked files. It does not mention ignored files, commits on a detached HEAD or changes hidden from <code>git status</code>.</p></details>
+      <details><summary>Will it refuse because of <code>node_modules</code> every time?</summary><p>Until you say that it can be rebuilt. Run <code>git config --global --add lastcopy.allow node_modules</code> once.</p></details>
+      <details><summary>Why do unpushed commits not fail the check of a worktree?</summary><p>The branch stays in the repository when its worktree is removed. They are listed, and <code>--strict</code> makes them count.</p></details>
+      <details><summary>My branch was squash-merged. Why is it listed?</summary><p>The individual commits exist nowhere else. If the final content is in the remote's default branch, the line says so, and you can decide.</p></details>
+      <details><summary>How does it know what is on the remote?</summary><p>From the remote-tracking refs of your last fetch or push. It makes no network calls. Run <code>git fetch --prune</code> first if they may be out of date.</p></details>
+      <details><summary>Does <code>lastcopy rm</code> delete the branch?</summary><p>No. Check it with <code>--branch</code> and delete it with git.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="cta-title">
+    <div class="ring cta" data-reveal>
+      <div class="cta-inner">
+        <h2 id="cta-title">Ask before the folder is gone.</h2>
+        <p>A case where it says nothing would be lost, and something was, is the most useful bug report.</p>
+        <div class="actions centre">
+          <a class="button primary magnetic" href="https://github.com/UjwalAKrishna/lastcopy">View on GitHub</a>
+          <a class="button magnetic" href="https://github.com/UjwalAKrishna/lastcopy/issues">Report an issue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>lastcopy is released under the <a href="https://github.com/UjwalAKrishna/lastcopy/blob/main/LICENSE">MIT licence</a>.</p>
+    <ul>
+      <li><a href="https://github.com/UjwalAKrishna/lastcopy">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/lastcopy">npm</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/lastcopy/issues">Issues</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/lastcopy#readme">Documentation</a></li>
+    </ul>
+  </div>
+</footer>
+<p id="status" class="visually-hidden" role="status"></p>
+</body>
+</html>

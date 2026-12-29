@@ -1,0 +1,52 @@
+{
+  "name": "lastcopy",
+  "version": "1.0.0",
+  "description": "Lists what exists nowhere else before you delete a git worktree or branch: ignored files, untracked files, uncommitted changes, unpushed commits, stashes.",
+  "type": "module",
+  "bin": {
+    "lastcopy": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test --test-concurrency=2 \"test/**/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UjwalAKrishna/lastcopy.git"
+  },
+  "homepage": "https://lastcopy.pages.dev",
+  "bugs": {
+    "url": "https://github.com/UjwalAKrishna/lastcopy/issues"
+  },
+  "license": "MIT",
+  "author": "Ujwal A Krishna",
+  "keywords": [
+    "git",
+    "git-worktree",
+    "worktree",
+    "branch",
+    "gitignore",
+    "stash",
+    "unpushed-commits",
+    "data-loss",
+    "safety",
+    "cleanup",
+    "cli",
+    "developer-tools"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

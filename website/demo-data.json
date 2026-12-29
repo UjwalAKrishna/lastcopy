@@ -1,0 +1,109 @@
+{
+  "product": "lastcopy",
+  "tagline": "See what exists nowhere else before you delete a git worktree.",
+  "install": "npx lastcopy",
+  "url": "https://lastcopy.pages.dev",
+  "accent": "#e879f9",
+  "og": {
+    "command": "npx lastcopy ../parser",
+    "text": "\u001b[1mworktree /home/dev/code/parser (branch parser)\u001b[22m\n\n  \u001b[31mwould be lost\u001b[39m\n    ignored          node_modules/  \u001b[2m40 files, 160.0 kB\u001b[22m\n    ignored          runs/          \u001b[2m6 files, 48.0 MB\u001b[22m"
+  },
+  "scenes": [
+    {
+      "title": "git status says clean",
+      "caption": "The ignored checkpoints in runs/ are the only copy. git status does not mention them.",
+      "hold": 7500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "git -C ../parser status --short"
+        },
+        {
+          "type": "pause",
+          "ms": 1200
+        },
+        {
+          "type": "command",
+          "text": "lastcopy ../parser"
+        },
+        {
+          "type": "output",
+          "text": "\u001b[1mworktree /home/dev/code/parser (branch parser)\u001b[22m\n\n  \u001b[31mwould be lost\u001b[39m\n    ignored          node_modules/  \u001b[2m40 files, 160.0 kB\u001b[22m\n    ignored          runs/          \u001b[2m6 files, 48.0 MB\u001b[22m\n\n  \u001b[33mstays in this repository, but is on no remote\u001b[39m\n    commits          branch parser  \u001b[2m1 commit on no remote\u001b[22m\n                     \u001b[2ma558e8150c add parser\u001b[22m\n\n\u001b[31m2 items would be lost.\u001b[39m\nIgnored files that can be rebuilt can be allowed by name, for example --allow node_modules.\n"
+        }
+      ]
+    },
+    {
+      "title": "The wrapper refuses",
+      "caption": "lastcopy rm deletes nothing while something would be lost.",
+      "hold": 5500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "lastcopy rm ../parser"
+        },
+        {
+          "type": "output",
+          "text": "\u001b[1mworktree /home/dev/code/parser (branch parser)\u001b[22m\n\n  \u001b[31mwould be lost\u001b[39m\n    ignored          node_modules/  \u001b[2m40 files, 160.0 kB\u001b[22m\n    ignored          runs/          \u001b[2m6 files, 48.0 MB\u001b[22m\n\n  \u001b[33mstays in this repository, but is on no remote\u001b[39m\n    commits          branch parser  \u001b[2m1 commit on no remote\u001b[22m\n                     \u001b[2ma558e8150c add parser\u001b[22m\n\n\u001b[31m2 items would be lost.\u001b[39m\nRefused, nothing was deleted.\nIgnored files that can be rebuilt can be allowed by name, for example --allow node_modules.\n"
+        },
+        {
+          "type": "pause",
+          "ms": 600
+        },
+        {
+          "type": "command",
+          "text": "echo \"exit code $?\""
+        },
+        {
+          "type": "output",
+          "text": "exit code 1\n"
+        }
+      ]
+    },
+    {
+      "title": "Save the files, then remove",
+      "caption": "Move the results out, allow what can be rebuilt, and the worktree goes. The branch stays.",
+      "hold": 6500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "mv ../parser/runs ../saved-runs"
+        },
+        {
+          "type": "command",
+          "text": "lastcopy rm ../parser --allow node_modules"
+        },
+        {
+          "type": "output",
+          "text": "\u001b[1mworktree /home/dev/code/parser (branch parser)\u001b[22m\n\n  \u001b[33mstays in this repository, but is on no remote\u001b[39m\n    commits          branch parser  \u001b[2m1 commit on no remote\u001b[22m\n                     \u001b[2ma558e8150c add parser\u001b[22m\n\n  \u001b[2mwould be lost, allowed by --allow\u001b[22m\n    ignored          node_modules/  \u001b[2m40 files, 160.0 kB\u001b[22m\n\n\u001b[32mNothing else would be lost.\u001b[39m\nRemoved /home/dev/code/parser\n"
+        }
+      ]
+    },
+    {
+      "title": "Check a branch",
+      "caption": "Two commits on spike are on no remote and in no other branch.",
+      "hold": 5500,
+      "steps": [
+        {
+          "type": "command",
+          "text": "lastcopy --branch spike"
+        },
+        {
+          "type": "output",
+          "text": "\u001b[1mbranch spike\u001b[22m\n\n  \u001b[31mwould be lost\u001b[39m\n    commits          branch spike  \u001b[2m2 commits held by nothing else\u001b[22m\n                     \u001b[2m0d9b809c08 measure memory use\u001b[22m\n                     \u001b[2m0d272a7948 try a streaming parser\u001b[22m\n\n\u001b[31m1 item would be lost.\u001b[39m\n"
+        },
+        {
+          "type": "pause",
+          "ms": 800
+        },
+        {
+          "type": "command",
+          "text": "lastcopy --branch spike --json | jq .safe"
+        },
+        {
+          "type": "output",
+          "text": "false\n"
+        }
+      ]
+    }
+  ]
+}
